@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>タイトル</title>
 <link href="css/reset.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
@@ -79,7 +80,7 @@ $(function(){
 </style>
 </head>
 
-<body>
+<body class="top_page">
     <div id="bl-loader" aria-hidden="true">
     <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 842 595" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bee Lightning ロゴのローディングアニメーション">
       <g id="bl-scene">
@@ -107,6 +108,7 @@ $(function(){
     </div>
 
     <header>
+        <button class="menu_toggle" type="button" aria-expanded="false" aria-controls="sp_menu" aria-label="メニューを開く"><span></span><span></span><span></span></button>
         <nav>
             <ul class="header_list">
                 <li><a class="logo" href="./index.html"><img class="header_logo" src="./img/header_bee_logo.png" width="53" height="58" ></a></li>
@@ -123,6 +125,27 @@ $(function(){
                 <li><div class="cta"><a class="cta_text" href="">MEMBERS</a></div></li>
             </ul>
         </nav>
+
+        <!-- スマホ・タブレット用メニュー（1024px以下でハンバーガーを開くと表示） -->
+        <div class="sp_menu" id="sp_menu">
+            <ul>
+                <li class="sp_has_sub">
+                    <button class="sp_sub_toggle" type="button" aria-expanded="false" aria-controls="sp_sub"><span>E</span>nergy Drink</button>
+                    <ul class="sp_sub" id="sp_sub">
+                        <li><a href="./pages/product_yellow/index.html">YELLOW</a></li>
+                        <li><a href="./pages/product_white/index.html">WHITE</a></li>
+                    </ul>
+                </li>
+                <li><a href="./pages/aboutus/index.html"><span>A</span>bout Us</a></li>
+                <li><a href="./pages/event/index.html"><span>E</span>vent</a></li>
+                <li><a href=""><span>A</span>thlete</a></li>
+                <li><a href="./pages/company/index.html"><span>C</span>ompany</a></li>
+                <li><a href=""><span>M</span>ember</a></li>
+                <li><a href="./pages/privacypolicy/index.html"><span>P</span>rivacy Policy</a></li>
+                <li><a href="./pages/FAQ/index.html"><span>F</span>AQ</a></li>
+                <li><a href="./pages/FAQ/index.html"><span>C</span>ontact</a></li>
+            </ul>
+        </div>
 
         <hr>
         
@@ -345,6 +368,31 @@ $(function(){
         </div>
         
     </footer>
+
+<!-- ハンバーガーメニュー（タブレット・スマホ用） -->
+<script>
+(function () {
+  var header = document.querySelector('header');
+  var btn = header && header.querySelector('.menu_toggle');
+  if (!btn) return;
+  var subLi = header.querySelector('.sp_has_sub');
+  var subBtn = header.querySelector('.sp_sub_toggle');
+  function setSub(open) {
+    if (!subLi || !subBtn) return;
+    subLi.classList.toggle('is-sub-open', open);
+    subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (subBtn) subBtn.addEventListener('click', function () { setSub(!subLi.classList.contains('is-sub-open')); });
+  function setOpen(open) {
+    if (!open) setSub(false);
+    header.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  btn.addEventListener('click', function () { setOpen(!header.classList.contains('is-open')); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1024) setOpen(false); });
+})();
+</script>
 
 
 <script>
