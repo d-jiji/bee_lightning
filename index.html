@@ -1,0 +1,432 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>タイトル</title>
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ultra&display=swap" rel="stylesheet">
+
+
+<!--jQuery本体-->
+<script src="./js/jquery-1.11.2.min.js"></script>
+
+<!-- Slick -->
+<script src="./js/slick-1.8.1/slick/slick.js"></script>
+
+<link rel="stylesheet" href="./js/slick-1.8.1/slick/slick.css"/>
+<link rel="stylesheet" href="./js/slick-1.8.1/slick/slick-theme.css"/>
+
+
+<!-- bxslider -->
+<script src="js/bxslider-4-master/dist/jquery.bxslider.min.js"></script>
+<link href="js/bxslider-4-master/dist/jquery.bxslider.css" rel="stylesheet">
+
+
+
+<!--ready関数-->
+<script>
+$(function() {
+    $('.multiple-item').slick({
+        infinite: true,
+        dots:true,
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        responsive: [{
+                breakpoint: 768,
+                    settings: {
+                        slidesToShow: 2,
+                        slidesToScroll: 2,
+                }
+        },{
+            breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                }
+            }
+        ]
+    });
+});
+
+$(function(){
+	 $('.bxslider').bxSlider({
+		auto: true,
+		minSlides: 3,
+        slideMargin: 0,
+	});
+});
+</script>
+
+
+<!-- Bee Lightning ローディング：表示設定 -->
+<script>
+  // true：同じタブで最初に開いたときだけ表示（下層ページから戻っても出ない） / false：毎回表示
+  var BL_ONCE_PER_SESSION = true;
+  try { if (BL_ONCE_PER_SESSION && sessionStorage.getItem('blShown')) document.documentElement.classList.add('bl-skip'); } catch (e) {}
+</script>
+<!-- Bee Lightning ローディング -->
+<style>
+  #bl-loader{position:fixed;inset:0;z-index:99999;background:#FFD50A;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+  #bl-loader.bl-hide{opacity:0;pointer-events:none}
+  #bl-loader svg{width:100%;height:100%;display:block}
+  #bl-loader .bl-slab{font-family:'Ultra','Rockwell','Georgia',serif;font-weight:400}
+  html.bl-skip #bl-loader{display:none}
+  html.bl-loading,html.bl-loading body{overflow:hidden}
+</style>
+</head>
+
+<body>
+    <div id="bl-loader" aria-hidden="true">
+    <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 842 595" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bee Lightning ロゴのローディングアニメーション">
+      <g id="bl-scene">
+        <!-- ロゴ：楕円 -->
+        <ellipse id="bl-ring" cx="421" cy="295" rx="166" ry="119" fill="none" stroke="#6B3BFF" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 421 295)"/>
+        <!-- ロゴ：テキスト -->
+        <g id="bl-word" opacity="0">
+          <text class="bl-slab" x="313" y="302" font-size="36" textLength="80" lengthAdjust="spacingAndGlyphs"><tspan fill="#6B3BFF">B</tspan><tspan fill="#0A0F1E">ee</tspan></text>
+          <text class="bl-slab" x="313" y="343" font-size="40" fill="#0A0F1E" textLength="215" lengthAdjust="spacingAndGlyphs">Lightning</text>
+        </g>
+        <!-- 飛行の軌跡 -->
+        <path id="bl-route" d="M65 341 C130 372 215 365 231 262 C241 200 290 205 345 222 C430 248 520 312 595 305 C615 303 635 295 650 283"
+              fill="none" stroke="#6B3BFF" stroke-width="5" stroke-linecap="round"/>
+        <!-- 蜂 -->
+        <g id="bl-bee">
+          <g transform="translate(-1937 -2148)" fill-rule="evenodd">
+            <path id="bl-wing" d="M1358 1446C1350 1446 1308 1444 1266 1443C1158 1438 1060 1428 989 1412C979 1410 969 1408 967 1408C964 1408 954 1406 943 1404C901 1395 888 1392 868 1387C820 1377 771 1363 736 1352C726 1348 713 1344 708 1343C695 1339 624 1314 610 1308C588 1300 578 1296 568 1292C551 1286 518 1270 450 1237C204 1116 31 933 7 771C7 765 5 759 3 757C-1 751 -1 660 3 653C5 651 7 644 8 638C25 500 176 321 361 219C367 216 384 206 399 198C428 181 492 150 523 137C581 113 608 102 624 97C634 94 659 86 680 79C700 72 718 67 720 67C721 67 728 65 736 63C769 53 809 43 834 38C905 24 942 18 990 13C1060 5 1065 4 1069 2C1074 -1 1294 -1 1297 2C1299 4 1326 8 1339 8C1353 8 1447 22 1495 30C1519 35 1553 42 1583 49C1590 50 1607 55 1621 59C1635 63 1654 69 1663 71C1671 74 1687 79 1698 82C1709 86 1724 91 1731 94C1757 102 1797 119 1831 135C1840 139 1857 147 1869 152C1946 187 2087 278 2151 334C2159 341 2174 354 2184 363C2221 393 2302 476 2333 514C2338 520 2350 535 2359 545C2389 579 2459 675 2479 709C2485 719 2493 732 2497 739C2525 780 2577 887 2600 949C2627 1025 2625 1065 2593 1097C2570 1119 2496 1165 2448 1187C2437 1192 2416 1202 2401 1209C2376 1222 2337 1240 2319 1247C2311 1250 2268 1268 2261 1271C2257 1273 2200 1295 2177 1303C2163 1308 2073 1338 2056 1343C2051 1344 2040 1348 2032 1350C1991 1362 1931 1378 1889 1387C1877 1390 1860 1394 1851 1396C1834 1400 1807 1405 1768 1412C1701 1424 1663 1430 1625 1433C1613 1434 1596 1436 1586 1437C1556 1441 1401 1449 1380 1448C1377 1447 1367 1447 1358 1446ZM1795 1263C1814 1262 1842 1259 1856 1258C1871 1257 1892 1255 1903 1253C1915 1251 1928 1250 1932 1250C1947 1250 2076 1228 2122 1217C2209 1197 2328 1160 2378 1138C2380 1137 2398 1129 2417 1121C2489 1089 2533 1063 2540 1046C2552 1020 2536 983 2477 893C2390 758 2213 597 2066 517C2059 513 2051 508 2048 506C2043 503 1964 463 1948 456C1915 441 1885 428 1876 425C1870 423 1860 419 1854 417C1817 402 1742 378 1709 370C1674 361 1651 356 1634 353C1624 351 1607 348 1596 346C1586 343 1574 342 1570 342C1565 342 1552 340 1539 338C1423 317 1284 318 1136 341C1090 348 1027 362 985 375C780 440 642 539 598 652C548 780 643 934 847 1056C901 1088 1003 1138 1043 1151C1047 1153 1058 1156 1066 1159C1083 1166 1129 1181 1150 1188C1159 1190 1169 1193 1174 1195C1204 1205 1260 1219 1310 1229C1375 1242 1397 1246 1437 1250C1449 1251 1463 1253 1470 1254C1482 1256 1570 1264 1595 1265C1635 1267 1763 1266 1795 1263Z" fill="#0A0F1E"/>
+            <path d="M3134 1925C3090 1922 3017 1907 2959 1889C2928 1879 2861 1847 2825 1824C2636 1706 2536 1497 2565 1282C2567 1265 2570 1247 2572 1241C2574 1235 2575 1228 2575 1226C2575 1216 2600 1142 2613 1110C2658 1009 2742 911 2831 857C2853 843 2854 841 2849 822C2847 815 2844 803 2841 796C2800 651 2790 510 2813 385C2816 366 2815 362 2801 353C2715 297 2685 207 2722 120C2748 60 2802 20 2874 7C2884 5 2894 3 2895 2C2897 -1 2911 -1 2914 2C2915 3 2922 5 2929 6C3035 26 3101 102 3097 199C3094 278 3043 346 2968 368C2948 374 2945 383 2937 453C2928 545 2935 647 2957 726C2960 739 2964 754 2966 760C2974 792 2977 794 2997 789C3054 772 3172 767 3236 778C3268 784 3268 784 3273 779C3276 777 3280 771 3281 767C3303 699 3374 615 3452 564C3488 541 3485 544 3485 517C3485 445 3525 381 3589 348C3661 312 3741 321 3809 375C3831 392 3859 435 3867 464C3868 469 3870 474 3872 476C3876 479 3877 550 3873 550C3872 550 3869 555 3867 562C3847 633 3794 679 3709 698C3671 707 3605 692 3562 665C3548 655 3546 656 3507 685C3462 718 3436 751 3403 813C3397 823 3399 825 3431 841C3585 920 3707 1066 3751 1223C3786 1347 3786 1463 3751 1558C3725 1631 3698 1677 3650 1734C3598 1795 3502 1859 3418 1889C3327 1920 3241 1931 3134 1925ZM3291 1360C3479 1320 3495 1070 3313 1007C3184 962 3050 1066 3065 1201C3076 1308 3183 1384 3291 1360ZM2291 2390C2268 2385 2248 2381 2240 2378C2222 2371 2203 2364 2185 2356C2176 2352 2164 2347 2161 2346C2075 2311 1956 2224 1879 2138C1824 2077 1777 2006 1753 1949C1749 1940 1744 1926 1741 1919C1731 1897 1724 1869 1714 1826C1707 1792 1707 1697 1715 1669C1739 1584 1785 1537 1878 1504C1888 1500 1898 1497 1899 1496C1900 1495 1910 1491 1921 1488C1940 1481 2031 1449 2071 1434C2082 1430 2104 1422 2121 1417C2137 1411 2162 1402 2176 1397C2190 1392 2221 1380 2245 1372C2269 1364 2305 1350 2325 1343C2345 1335 2371 1326 2382 1322C2394 1318 2409 1313 2415 1310C2442 1301 2460 1315 2454 1340C2407 1552 2518 1771 2739 1901C2781 1926 2786 1932 2782 1951C2781 1961 2774 1967 2572 2164C2528 2206 2463 2270 2426 2305C2389 2341 2356 2373 2352 2376C2337 2387 2309 2393 2291 2390ZM1501 3199C1393 3175 1306 3126 1219 3039C1151 2972 1081 2867 1046 2781C1043 2775 1039 2766 1037 2760C1030 2743 1019 2709 1015 2693C1012 2685 1009 2673 1007 2667C992 2614 982 2550 978 2471C976 2427 985 2334 996 2285C1004 2249 1024 2185 1033 2162C1037 2154 1043 2139 1046 2130C1062 2088 1113 1995 1144 1953C1181 1903 1193 1888 1211 1867C1307 1759 1401 1682 1504 1629C1538 1611 1546 1611 1558 1624C1570 1637 1568 1644 1544 1684C1529 1708 1512 1739 1504 1758C1503 1762 1500 1769 1498 1774C1493 1784 1478 1830 1476 1840C1475 1844 1473 1855 1471 1865C1459 1916 1460 1916 1459 1968C1459 2045 1468 2088 1499 2175C1549 2314 1697 2459 1851 2518C1933 2550 2003 2564 2075 2565C2119 2565 2129 2569 2133 2590C2135 2604 2131 2609 1936 2813C1923 2827 1890 2861 1865 2889C1839 2916 1806 2951 1792 2966C1777 2981 1747 3013 1724 3038C1701 3062 1673 3092 1661 3104C1650 3116 1631 3136 1620 3148C1582 3190 1541 3207 1501 3199Z" fill="#0A0F1E"/>
+            <path d="M2165 4298C2165 4297 2159 4293 2152 4290C2087 4257 2085 4190 2145 4080C2176 4025 2293 3822 2321 3776C2329 3762 2341 3743 2346 3732C2352 3722 2362 3705 2368 3695C2375 3684 2383 3671 2386 3665C2390 3658 2397 3646 2402 3638C2412 3621 2448 3559 2467 3526C2473 3515 2490 3485 2505 3460C2608 3283 2608 3279 2508 3297C2499 3298 2477 3302 2460 3304C2444 3307 2422 3310 2412 3312C2403 3315 2383 3318 2369 3321C2314 3330 2288 3335 2233 3346C2221 3348 2201 3352 2189 3354C2176 3357 2160 3360 2152 3362C2145 3363 2132 3365 2124 3367C2116 3368 2103 3370 2095 3372C2087 3373 2069 3376 2055 3379C2041 3381 2019 3385 2005 3387C1913 3403 1869 3400 1826 3375C1755 3334 1746 3249 1804 3167C1843 3111 1963 2971 2072 2854C2430 2470 2773 2146 2877 2094C2935 2064 3003 2075 3037 2120C3055 2142 3059 2158 3059 2197C3059 2241 3053 2263 3026 2322C3022 2330 3016 2343 3013 2352C3009 2361 2976 2427 2940 2500C2904 2572 2875 2632 2875 2632C2875 2633 2869 2647 2861 2663C2835 2716 2827 2734 2823 2746C2812 2776 2824 2790 2857 2787C2897 2783 2915 2781 2930 2778C2955 2774 3026 2764 3103 2754C3123 2752 3147 2748 3156 2747C3166 2745 3178 2743 3183 2743C3188 2742 3209 2740 3228 2738C3403 2717 3474 2726 3525 2777C3595 2847 3577 2947 3477 3051C3467 3061 3455 3075 3449 3082C3439 3095 3407 3129 3365 3174C3353 3187 3323 3218 3300 3243C3277 3268 3232 3314 3201 3347C3170 3379 3135 3415 3124 3427C3113 3439 3080 3473 3052 3502C3024 3531 2984 3572 2964 3593C2799 3765 2518 4047 2429 4130C2307 4245 2271 4273 2231 4289C2223 4293 2215 4297 2215 4298C2214 4301 2165 4301 2165 4298Z" fill="#0A0F1E"/>
+            <path d="M2181 4222C2161 4207 2173 4176 2251 4040C2274 4000 2296 3961 2301 3953C2305 3945 2313 3932 2318 3924C2322 3916 2336 3893 2347 3874C2358 3854 2374 3827 2382 3814C2391 3800 2405 3775 2415 3758C2425 3742 2441 3715 2450 3698C2460 3681 2484 3641 2503 3607C2522 3574 2539 3546 2540 3545C2544 3539 2625 3396 2636 3375C2664 3319 2662 3276 2630 3245C2599 3214 2562 3213 2429 3238C2393 3244 2363 3249 2336 3254C2323 3257 2302 3260 2291 3262C2224 3275 2183 3282 2154 3288C2141 3290 2121 3294 2109 3296C2063 3305 2001 3316 1980 3319C1971 3320 1959 3322 1954 3323C1864 3340 1815 3294 1851 3228C1865 3201 1924 3128 1976 3070C1985 3059 1998 3044 2005 3036C2012 3028 2028 3011 2040 2998C2052 2985 2071 2964 2082 2951C2186 2835 2409 2604 2545 2473C2838 2191 2931 2122 2973 2157C3001 2181 2990 2232 2933 2349C2926 2365 2900 2417 2877 2464C2854 2511 2830 2558 2825 2570C2820 2581 2808 2606 2798 2625C2775 2672 2764 2697 2755 2721C2746 2742 2746 2785 2755 2803C2772 2837 2803 2856 2847 2858C2870 2859 2873 2858 2957 2846C2982 2842 3011 2838 3071 2830C3084 2828 3107 2826 3122 2824C3136 2822 3149 2820 3150 2820C3151 2819 3161 2818 3173 2817C3185 2815 3205 2813 3217 2811C3237 2809 3252 2807 3299 2802C3337 2798 3410 2799 3428 2804C3499 2824 3514 2876 3468 2946C3435 2996 3174 3275 2873 3582C2848 3608 2798 3660 2761 3698C2580 3884 2358 4101 2267 4179C2223 4217 2193 4232 2181 4222Z" fill="#6B3BFF"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    </div>
+
+    <header>
+        <nav>
+            <ul class="header_list">
+                <li><a class="logo" href="./index.html"><img class="header_logo" src="./img/header_bee_logo.png" width="53" height="58" ></a></li>
+                <li><h1><a class="logo" href="./index.html"><span>B</span>ee Lightning</a></h1></li>
+                <li class="has-dropdown">
+                    <a class="nav_text" href=""><span>E</span>nergy drink</a>
+                    <ul class="dropdown">
+                        <li><a href="./pages/product_yellow/index.html">YELLOW</a></li>
+                        <li><a href="./pages/product_white/index.html">WHITE</a></li>
+                    </ul>
+                </li>
+                <li><a class="nav_text" href="./pages/aboutus/index.html"><span>A</span>bout us</a></li>
+                <li><a class="nav_text" href="./pages/event/index.html"><span>E</span>vent</a></li>
+                <li><div class="cta"><a class="cta_text" href="">MEMBERS</a></div></li>
+            </ul>
+        </nav>
+
+        <hr>
+        
+    </header>
+
+    <section class="mv">
+        <ul class="bxslider">
+	        <li><img src="./img/MV-1.png" width="1440" height="620"></li>
+	        <li><img src="./img/MV-2.png" width="1440" height="620"></li>
+	        <li><img src="./img/MV-3.png" width="1440" height="620"></li>
+	        <li><img src="./img/MV-4.png" width="1440" height="620"></li>
+            <li><img src="./img/MV-5.png" width="1440" height="620"></li>
+        </ul>
+    </section>
+
+    <section class="section_divide">
+        <div>
+            <img src="./img/top_section1_divide.png" width="376" height="106"  >
+        </div>
+    </section>
+
+    <section class="top_content">
+        <h2><span>E</span>nergy drink</h2>
+        <div class="drink_img">
+            <div>
+                <a href="./pages/product_yellow/index.html"><img src="./img/top_drink_yellow.png" width="468" height="423" ></a>
+                <p>Bee Lightning <span class="yellow">YELLOW</span></p>
+            </div>
+
+            <div>
+                <a href="./pages/product_white/index.html"><img src="./img/top_drink_white.png" width="468" height="423"></a>
+                <p>Bee Lightning <span class="white">WHITE</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_divide">
+        <div>
+            <img src="./img/top_section2_divide.png" width="157" height="142">
+        </div>
+    </section>
+
+    <section class="top_content">
+        <h2><span>A</span>bout Us</h2>
+        <div class="aboutus_img">
+            <div>
+                <img src="./img/top_about_us.png" width="694" height="455"  >
+            </div>
+
+            <div class="aboutus_img_right">
+                <h3>Bee Lightningが目指す場所へ</h3>
+                <p>Bee Lightningを手に取る全ての人へ。<br>エナジードリンクに込めた思いと<br>私たちが望む世界があります。</p>   
+                <a class="view_btn" href="./pages/aboutus/index.html">VIEW</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_divide">
+        <div>
+            <img src="./img/top_section3_divide.png" width="327" height="182" >
+        </div>
+    </section>
+
+    <section class="top_content">
+        <h2><span>E</span>vent</h2>
+        <div class="event_img">
+            <ul class="multiple-item">
+                <li>
+                    <a href="">
+                        <div>
+                            <img src="./img/top_event1.png" width="348" height="215" >
+                            <p>Beat Street HALO</p>
+                            <p class="event_time">2026年12月30日</p>
+                            <div class="country_text">
+                                <p class="country">USA</p><img src="./img/top_event_usa.png" width="32" height="32" >
+                            </div>
+                            <p class="event_time">ダンス（ブレイキン）</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="./pages/event_detail/index.html">
+                        <div>
+                            <img src="./img/top_event3.png" width="348" height="215" >
+                            <p>APEX HALFPIPE by Bee Lightning</p>
+                            <p class="event_time">2026年12月27日</p>
+                            <div class="country_text">
+                                <p class="country">Canada</p><img src="./img/top_event_canada.png" width="32" height="32" >
+                            </div>
+                            <p class="event_time">スキー（ハーフパイプ）</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <div>
+                            <img src="./img/top_event2.png" width="348" height="215" >
+                            <p>Top of the sky THUNDER</p>
+                            <p class="event_time">2026年11月2日</p>
+                            <div class="country_text">
+                                <p class="country">Switzerland</p><img src="./img/top_event_switzerland.png" width="32" height="32" >
+                            </div>
+                            <p class="event_time">パラシューティング</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <div>
+                            <img src="./img/top_event4.png" width="348" height="215" >
+                            <p>Bee Lightning DJ in USA</p>
+                            <p class="event_time">2026年10月18日</p>
+                            <div class="country_text">
+                                <p class="country">USA</p><img src="./img/top_event_usa.png" width="32" height="32" >
+                            </div>
+                            <p class="event_time">ミュージックフェス</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <div>
+                            <img src="./img/top_event5.png" width="348" height="215" >
+                            <p>Darting Road to France</p>
+                            <p class="event_time">2026年10月9日</p>
+                            <div class="country_text">
+                                <p class="country">France</p><img src="./img/top_event_france.png" width="32" height="32" >
+                            </div>  
+                            <p class="event_time">バイク（ダートジャンプ）</p>  
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <div>
+                            <img src="./img/top_event6.png" width="348" height="215" >
+                            <p>STREET LIGHTNING STRIKE UK</p>
+                            <p class="event_time">2026年9月29日</p>
+                            <div class="country_text">
+                                <p class="country">UK</p><img src="./img/top_event_uk.png" width="32" height="32" >
+                            </div>
+                            <p class="event_time">スケートボード</p>  
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <div>
+                            <img src="./img/top_event7.png" width="348" height="215" >
+                            <p>Bee Lightning Drift Kingdom</p>
+                            <p class="event_time">2026年9月10日</p>
+                            <div class="country_text">
+                                <p class="country">Germany</p><img src="./img/top_event_germany.png" width="32" height="32" >
+                            </div>
+                            <p class="event_time">モーター（ドリフト）</p>  
+                        </div>
+                    </a>
+                </li>
+            </ul>
+            <a class="view_btn" href="">VIEW ALL</a>
+        </div>
+    </section>
+
+    <section class="section_divide">
+        <div>
+            <img src="./img/top_section4_divide.png" width="268" height="255"  >
+        </div>
+    </section>
+
+    <section class="top_content">
+        <h2><span>M</span>embers</h2>
+        <div class="aboutus_img">
+            <div>
+                <img src="./img/top_members.png" width="694" height="455"  >
+            </div>
+
+            <div class="aboutus_img_right">
+                <h3>Bee Lightningメンバーシップ</h3>
+                <p>Bee Lightning主催のイベント・大会情報、<br>お得なキャンペーン、限定グッズや配信など<br>さまざまな特典を利用できます。</p>   
+                <a class="view_btn" href="">VIEW</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_divide">
+        <div>
+            <img src="./img/footer_divide.png" width="165" height="160" >
+        </div>
+    </section>
+
+    <footer>
+        <img src="./img/footer_background.png" width="1324" height="197" >
+
+        <div class="footer_list">
+
+            <div>
+                <img src="./img/footer_logo.png" width="354" height="75">
+            </div>
+
+            <div>
+                <ul>
+                    <li><h4>会社情報</h4></li>
+                    <li><a href="./pages/aboutus/index.html">Abou us</a></li>
+                    <li><a href="./pages/company/index.html">Company</a></li>
+                    <li><a href="">Members</a></li>
+                    <li><a href="./pages/privacypolicy/index.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <ul>
+                    <li><h4>サポート</h4></li>
+                    <li><a href="./pages/FAQ/index.html">Contact</a></li>
+                </ul>
+            </div>
+                <h4>©Bee Lightning Company</h4>
+            <div>
+
+            </div>
+        </div>
+        
+    </footer>
+
+
+<script>
+(function () {
+  // ===== 設定 =====
+  var ONCE_PER_SESSION = BL_ONCE_PER_SESSION; // 設定は <head> 内の BL_ONCE_PER_SESSION で変更
+  var FLY = 2.8, MERGE = 1.4, MIN_HOLD = 0.8; // 秒：飛行／ロゴ完成／完成後の最低表示
+  // ================
+  var loader = document.getElementById('bl-loader');
+  if (!loader) return;
+  try { if (ONCE_PER_SESSION && sessionStorage.getItem('blShown')) { loader.parentNode.removeChild(loader); return; } } catch (e) {}
+  document.documentElement.classList.add('bl-loading');
+
+  var route = document.getElementById('bl-route'), L = route.getTotalLength();
+  var bee = document.getElementById('bl-bee'), wing = document.getElementById('bl-wing');
+  var ring = document.getElementById('bl-ring'), word = document.getElementById('bl-word');
+  route.style.strokeDasharray = L;
+  var S0 = 159 / 3874, END = { x: 650, y: 283 }, LOGO = { x: 449, y: 272, s: 0.635 }, LAG = 50;
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var lerp = function (a, b, q) { return a + (b - a) * q; };
+  var sine = function (q) { return -(Math.cos(Math.PI * q) - 1) / 2; };
+  var cubic = function (q) { return q < .5 ? 4*q*q*q : 1 - Math.pow(-2*q + 2, 3) / 2; };
+
+  // --- 滑らかな着地用：飛行終了時の速度・向きをそのまま引き継ぐ ---
+  var flyEase = function (u) { return 2*u*u - u*u*u; };           // 終端速度＝平均速度（ゼロまで減速しない）
+  var tilt = function (len) {
+    var a = route.getPointAtLength(Math.max(0, len - 1)), b = route.getPointAtLength(Math.min(L, len + 1));
+    return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI * 0.3;
+  };
+  var pEnd = route.getPointAtLength(L), pPre = route.getPointAtLength(L - 1);
+  var tl = Math.hypot(pEnd.x - pPre.x, pEnd.y - pPre.y);
+  var VEL = L / FLY, M0 = { x: (pEnd.x - pPre.x) / tl * VEL * MERGE, y: (pEnd.y - pPre.y) / tl * VEL * MERGE };
+  var ROT_END = tilt(L);
+
+  var ready = false, closing = false, start = null;
+  var loaded = new Promise(function (res) {
+    if (document.readyState === 'complete') res(); else window.addEventListener('load', res);
+  });
+  var font = (document.fonts && document.fonts.load) ? document.fonts.load('38px Ultra').catch(function () {}) : Promise.resolve();
+  Promise.all([loaded, font]).then(function () { ready = true; });
+
+  function close() {
+    closing = true;
+    loader.classList.add('bl-hide');
+    document.documentElement.classList.remove('bl-loading');
+    try { sessionStorage.setItem('blShown', '1'); } catch (e) {}
+    setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
+  }
+
+  function frame(ms) {
+    if (start === null) start = ms;
+    var t = (ms - start) / 1000;
+    var x, y, s = 1, rot = 0, q = 0;
+    if (t < FLY) {                                   // ① 蜂が飛んでくる
+      var len = flyEase(t / FLY) * L;
+      var p = route.getPointAtLength(len);
+      x = p.x; y = p.y + Math.sin(t * 10) * 3;
+      rot = tilt(len);
+      route.style.strokeDashoffset = L - Math.max(0, len - LAG);
+    } else {                                         // ② 速度を引き継いでカーブを描きながらロゴの位置へ
+      var q0 = clamp((t - FLY) / MERGE), q2 = q0 * q0, q3 = q2 * q0;
+      var h00 = 2*q3 - 3*q2 + 1, h10 = q3 - 2*q2 + q0, h01 = -2*q3 + 3*q2;
+      x = h00 * pEnd.x + h10 * M0.x + h01 * LOGO.x;
+      y = h00 * pEnd.y + h10 * M0.y + h01 * LOGO.y + Math.sin(t * 10) * 3 * (1 - q0);
+      q = cubic(q0); s = lerp(1, LOGO.s, q);
+      rot = ROT_END * (1 - sine(q0));
+      trailOp = 1 - q;
+      route.style.strokeDashoffset = L - Math.max(0, L - LAG) - (LAG * q);
+    }
+    route.style.opacity = 1 - q;
+    ring.style.strokeDashoffset = 1 - q;
+    word.style.opacity = clamp((q - 0.45) / 0.55);
+    var hold = t - FLY - MERGE;
+    if (hold > 0 && hold < 0.5) y -= Math.sin(hold / 0.5 * Math.PI) * 6;
+    wing.setAttribute('transform', 'rotate(' + (Math.sin(t * 45) * 11 * (hold > 0 ? 0.35 : 1)) + ' 2400 1200)');
+    bee.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + (s * S0) + ')');
+    if (!closing && ready && hold >= MIN_HOLD) close();
+    if (!closing || t < FLY + MERGE + MIN_HOLD + 1.5) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+
+</html>
