@@ -309,13 +309,34 @@ p{
     font-family: "Roboto", "Noto Sans JP", serif;
     font-weight: 400;
     font-style: normal;
-    color:#0A101E;
+    font-size: 24px;
 
     background-color: #FFD60A;
     width: 72px;
     height: 32px;
     border-radius: 20px;
     padding: 7px;
+
+
+    overflow: hidden;
+    color: transparent; /* テキスト本体は透明にする */
+    /*
+     影の設定
+     1つ目：Y方向の位置にマイナスに設定してテキスト本体の上に配置、ぼかしなし
+     2つ目：位置はテキスト本体と同じ、ぼかしなし
+    */
+    text-shadow: 0 -1.5em 0 #7135FD, 0 0 0 #7135FD;
+    background: linear-gradient(to bottom, #0A101E 50%, transparent 50%) 0 100%;
+    background-size: 100% 200%;
+    transition: text-shadow 0.3s, background-position 0.3s;
+}
+
+.view_btn:hover {
+  /* 2つの影の位置を上方向に1.5emずつずらす */
+  text-shadow: 0 0 0 #FFD60A, 0 1.5em 0 #0A101E;
+
+  /* 背景の位置を動かす */
+  background-position: 0 0;
 }
 
 
@@ -347,6 +368,23 @@ h3{
             color: #f9f9f9;
         }
     }
+
+    .img_wrapper{
+        overflow: hidden; /*拡大した時はみ出た部分を隠す*/
+        width: fit-content;
+    }
+
+    .img_wrapper img {
+        object-fit: cover;/* 画像をクリッピングマスクする*/
+        transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+        border-radius: 15px 10px 0 0;
+    }
+
+    .img_wrapper img:hover {
+        transform: scale(1.2); /*拡大*/
+        transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+        opacity: 0.3;/*半透明になる*/
+    }
 }
 
 
@@ -356,6 +394,22 @@ h3{
     justify-content: center;
     gap: 50px;
     margin-top: 50px;
+
+    .img_wrapper {
+        overflow: hidden; /*拡大した時はみ出た部分を隠す*/
+    }
+
+    /*画像の調整*/
+    .img_wrapper img {
+        transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+    }
+
+    /*ホバー*/
+    .img_wrapper img:hover {
+        transform: scale(1.2); /*拡大*/
+        transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+        opacity: 0.5;/*半透明になる*/
+    }
 
     .aboutus_img_right{
         display: flex;
@@ -404,6 +458,22 @@ h3{
         height: auto;
 
         border-radius: 20px;
+        object-fit: cover;/* 画像をクリッピングマスクする*/
+        transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+    }
+
+    .img_wrapper {
+        overflow: hidden; /*拡大した時はみ出た部分を隠す*/
+        width: 348px; /*boxサイズ*/
+        height: 215px;
+    }
+
+
+    /*ホバー*/
+    .img_wrapper img:hover {
+        transform: scale(1.2); /*拡大*/
+        transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+        opacity: 0.5;/*半透明になる*/
     }
 
     .slick-slide {
@@ -567,9 +637,15 @@ h3{
 
     .ingredients_list{
         padding-left: 20px;
+        list-style: none;
 
         li{
             margin-bottom: 46px;
+
+            padding-left: 20px;
+            line-height: 1.6em;
+            background: url(../img/product_features_lightning_logo.png) left 0px top 3px no-repeat;
+            background-size: 15px auto;
         }
     }
 
@@ -606,14 +682,27 @@ h3{
     .event_list_flame{
             border: 1px solid #0A101E;
             border-radius: 15px;
-            width: 349px;
+            max-width: 349px;
             overflow: hidden;
-
-            img{
-                aspect-ratio: 1;
-                object-fit: cover;
-                border-radius: 15px 10px 0 0;
+            
+            img-wrapper{
+                overflow: hidden; /*拡大した時はみ出た部分を隠す*/
+                 width: 349px; /*boxサイズ*/
             }
+
+            .img_Wrapper img {
+                object-fit: cover;/* 画像をクリッピングマスクする*/
+                transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+                border-radius: 15px 10px 0 0;
+
+            }
+
+            .img_Wrapper img:hover {
+                transform: scale(1.2); /*拡大*/
+                transition-duration: 0.3s; /*動く時間(なめらかになる)*/
+                opacity: 0.3;/*半透明になる*/
+            }
+
 
             .event_list_flame_under{
                 height: 200px;
@@ -621,12 +710,19 @@ h3{
                 border-radius: 0 0 15px 15px;
                 padding: 15px 0 15px 5px;
             }
+
+            .event_name{
+                color: #FFD60A;
+                font-size: 24px;
+
+                padding-left: 15px;
+            }
     }
 
 
     p{
-        color: #FFD60A;
-        font-size: 24px;
+        color: #0A101E;
+        font-size: 16px;
 
         padding-left: 15px;
     }
