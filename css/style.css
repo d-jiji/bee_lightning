@@ -1036,12 +1036,6 @@ h3{
 }
 
 
-/* ==========================================================
-   レスポンシブ対応（TOPページ用）
-   ・<body class="top_page"> 配下のみに適用（下層ページには影響しません）
-   ・ブレークポイント：1440px / 1280px / 1024px / 768px / 480px
-   ========================================================== */
-
 /* ハンバーガーボタン：PCでは非表示（紫の3本線。開くと真ん中の線が短くなり「<」が出る） */
 .menu_toggle{
     display: none;
@@ -1545,5 +1539,277 @@ footer a:visited{
 
     body.top_page header .sp_menu .sp_sub a:hover{
         color: #0A101E;
+    }
+}
+
+
+/* =========================================================
+   Event detail（Beat Street HALO）追加分
+   ========================================================= */
+.event_detail {
+    .roots_flame{
+        padding-bottom: 120px;
+    }
+
+    .title_header{
+        margin-top: 8px;
+    }
+
+    /* 本文の文字色（グローバルのp/h3は明るい色なので上書き） */
+    p, h3{
+        color: #0A101E;
+    }
+
+    /* ---- 01 Overview ---- */
+    .event_overview{
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 70px;
+        width: 85%;
+        max-width: 1000px;
+        margin: 60px auto 180px;
+    }
+
+    .event_overview_img{
+        width: 380px;
+        height: auto;
+        flex-shrink: 0;
+        border-radius: 12px;
+        display: block;
+    }
+
+    .event_overview_text{
+        padding-top: 10px;
+    }
+
+    .event_name{
+        font-family: "Ultra", serif;
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.2;
+
+        span{
+            color: #7135FD;
+        }
+    }
+
+    .event_lead{
+        font-size: 14px;
+        line-height: 1.4;
+        margin-top: 6px;
+    }
+
+    .event_info{
+        list-style: none;
+        margin: 50px 0 0 6px;
+        padding: 0;
+
+        li{
+            font-family: "Roboto", "Noto Sans JP", sans-serif;
+            font-size: 14px;
+            color: #0A101E;
+            margin-bottom: 14px;
+        }
+    }
+
+    .event_desc{
+        font-size: 18px;
+        line-height: 1.5;
+        margin-top: 90px;
+    }
+
+    /* ---- 02 Detail ---- */
+    .event_detail_body{
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        flex-wrap: wrap;
+        width: 85%;
+        max-width: 1000px;
+        margin: 60px auto 100px;
+    }
+
+    .detail_block{
+        flex: 1 1 380px;
+        max-width: 460px;
+    }
+
+    .detail_heading{
+        font-family: "Ultra", serif;
+        font-weight: 400;
+        font-size: 24px;
+        margin-bottom: 20px;
+
+        span{
+            color: #7135FD;
+        }
+    }
+
+    .detail_list{
+        margin: 0;
+    }
+
+    .detail_row{
+        display: flex;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 2px solid #0A101E;
+
+        dt{
+            width: 80px;
+            flex-shrink: 0;
+            font-family: "Noto Sans JP", sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #0A101E;
+        }
+
+        dd{
+            margin: 0;
+            font-family: "Roboto", "Noto Sans JP", sans-serif;
+            font-size: 16px;
+            color: #0A101E;
+        }
+    }
+
+    .detail_timetable{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li{
+            display: flex;
+            gap: 24px;
+            padding: 16px 0;
+            border-bottom: 2px solid #0A101E;
+            font-family: "Roboto", "Noto Sans JP", sans-serif;
+            font-size: 16px;
+            color: #0A101E;
+        }
+
+        .time{
+            width: 80px;
+            flex-shrink: 0;
+            font-family: "Ultra", serif;
+            font-size: 16px;
+            color: #7135FD;
+        }
+    }
+
+    .detail_note{
+        width: 100%;
+        text-align: right;
+        font-size: 12px;
+    }
+
+    /* ---- 03 Check it Out! ---- */
+    .event_check{
+        width: 85%;
+        max-width: 830px;
+        margin: 40px auto 100px;
+    }
+
+    .event_check_img{
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    .event_caption{
+        text-align: right;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .event_dancer{
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-top: 30px;
+
+        img{
+            width: 210px;
+            height: auto;
+            flex-shrink: 0;
+            border-radius: 12px;
+            display: block;
+        }
+
+        h3{
+            font-size: 36px;
+            font-weight: 400;
+            color: #0A101E;
+        }
+
+        .dancer_lead{
+            font-family: "Noto Sans JP", sans-serif;
+            font-weight: 500;
+            font-size: 18px;
+            margin-top: 28px;
+        }
+
+        .dancer_desc{
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 18px;
+        }
+    }
+
+    /* ---- 04 Bee Lightning ---- */
+    .event_product{
+        width: 85%;
+        max-width: 830px;
+        margin: 40px auto 0;
+
+        img{
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+    }
+
+    .event_caption_left{
+        font-size: 14px;
+        margin-top: 6px;
+    }
+}
+
+@media screen and (max-width: 768px){
+    .event_detail {
+        .event_overview{
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin: 40px auto 100px;
+        }
+
+        .event_overview_img{
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .event_desc{
+            margin-top: 40px;
+        }
+
+        .event_info{
+            margin-top: 30px;
+        }
+
+        .event_dancer{
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .event_dancer img{
+            width: 160px;
+        }
+
+        .event_dancer h3{
+            font-size: 28px;
+        }
     }
 }
